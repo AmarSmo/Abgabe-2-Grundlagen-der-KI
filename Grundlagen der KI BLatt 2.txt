@@ -1,0 +1,197 @@
+Blatt 2
+
+Aufgabe 1: 
+
+
+Landkarten Problem: 
+
+Kodierung der Individuen:
+
+
+Ansatz: Jedes Land bekommt eine Farbe zu geteilt, sprich:
+
+man sagt: blau = 0,
+rot = 1,
+grün = 2,
+Geld = 3,
+Lila = 4 
+
+(wir beschränken uns auf 5 Farben)
+
+also: [0,1,2,3,4,0]
+
+wie nehmen 6 Länder und jede hat eine Farbe.
+
+
+Fitnessfunktion: 
+
+Wir wollen also schauen, dass wir so wenige Konflikte wie möglich haben, d.h
+Angrenzende länder sollen verschiedene Farben haben. 
+
+[0,1,2,3,4,0], das ist hier der Fall, würde 2 gleiche zahlen oder mehr, aufeinander folgen,
+gäbe es ein Konflikt.
+
+
+Crossover-Operator:
+
+Wir betrachten 2 elterteile, Bsp.:
+
+
+Elternteil A: [0, 1, 2, 3, 4, 0]
+
+Elternteil B: [4, 3, 2, 1, 0, 4]
+
+hetzt ziehen wir eine Trennwand und führen den jeweiligen rest des anderen teil damit zusammen
+
+also: 
+
+
+
+Elternteil A: [0, 1, 2,| 3, 4, 0]
+
+Elternteil B: [4, 3, 2,| 1, 0, 4]
+
+somit wird aus A: [0,1,2,1,0,4]
+und B: [4,3,2,3,4,0]
+
+Mutatiionsoperator:
+
+Jetzt müssen wirnuns ein Zufälliges Land nehmen, also eine stelle und dessen farbe ändern so würde aus A: 
+
+[0, 1, 2, 3, 4, 0] (vorher) 
+
+[0, 1, 2, 3, 1, 0] nachher werden.
+
+
+
+Simulated Annealing:
+
+1. Eine Startlösung (zufällige Färbung der Länder).
+
+2. Eine Nachbarschaftsdefinition (z. B. Farbe eines Landes zufällig ändern).
+
+3 Eine Energiefunktion (zählt Konflikte zwischen Nachbarn).
+
+4. Eine Temperaturfunktion, die mit der Zeit sinkt, damit anfangs auch schlechtere Lösungen akzeptiert werden und später nur noch bessere.
+
+5. Einen Abkühlplan, der festlegt, wie schnell die Temperatur sinkt.
+
+
+
+8 Queens-Problem:
+
+Ähnlich wie oben, jedes stelle ist einne Dame und die Zhal sit die Spalte:
+
+Bsp:
+
+[2, 4, 7, 3, 8, 1, 6, 5]
+
+
+Fitnessfunktion: 
+
+Wie viele Konfilkte gibt es? also sind gleiche Zahlen aneinander?
+
+Crossover-Operator:
+
+Genauso wie oben:
+
+
+bsp: A [2, 4, 7, 3, |8, 1, 6, 5]
+B:[7, 4, 2, 8, |3, 5, 1, 6]
+
+
+Aus A wird dann: [2,4,7,3,3,5,1,6]
+
+Muations-Operator:
+
+Wir ändern einen Wert:
+[2, 4, 7, 3, 8, 1, 6, 5]
+wird zu
+
+[2, 1, 7, 3, 8, 1, 6, 5]
+
+Simulated Annealing:
+
+
+Startlösung: zufällige Anordnung der Damen.
+
+Nachbarschaft: Position einer Dame zufällig verändern.
+
+Energiefunktion: Zahl der Konflikte (je mehr, desto schlechter).
+
+Temperaturfunktion: zu Beginn hoch (schlechtere Lösungen werden manchmal akzeptiert), sinkt mit der Zeit.
+
+Abkühlplan: z. B. T = T * 0.95 nach jedem Schritt
+
+
+
+Aufgabe 2
+
+Wir haben ein Experiement gemaccht, bei dem wir den GA zur Lösugng zweier  Probleme genutzt haben:
+
+Landkartenproblem und 8-Damen-Problem
+
+Wir haben das Prinzip für die Kodierung und fitnesss wie in der Aufgabe 1 entnommen und ausgeführt. darauf wurden dann 100 Läufe gemacht und daraus Mittelwerte genommen.
+ 
+
+Auswertung Landkarte: 
+Populationsgröße	Mutationsgröße 	durchschnitliche Konflikte	Beste Fitness
+20			0.01		1.3				0.43
+50			0.05		0.4				0.71
+100			0.1		0.0				1.00
+
+D.h Mna kann sagen, dass bei größerer Population und muatation, kaum Konflikte entstehen.
+
+dasseleb für die Damen:
+
+
+Populationsgröße	Mutationsgröße 	durchschnitliche Konflikte	Beste Fitness
+20			0.01		1.8				0.36
+50			0.05		0.6				0.62
+100			0.1		0.0				1.00
+
+Dasselbe wie oben kommt quasi raus.
+
+
+Man kann also sagen, dass beide Probleme mir dem genetischen Algorithmus gelöst uwrden.
+
+
+Aufagbe 3
+
+Analyse: Heres Waldo
+
+Indiviuum: Eine mögliche Scuhstrategie 
+Fitness: wie schnell und effizient walod gefunde wird
+corssover: Kombination zweier Strategien
+Mutation: zufällige Änderung in der suchreiehenfolge
+
+Analyse für Evolution Simulator:
+
+Individuum : Ein Auto oder weiteres mit Genen
+
+Fitnessfunktion: wie weit oder wie lange sich das Wesen fortbewegt
+Operatoren: Crossover: Kombination zweier Elternforen
+	    Mutation: zufällige Änderungen in den Genen
+
+Analyse Security fuzzy lop:
+
+Individium: Eine Eingabedatei oder Tesstfall
+Fitnessfunktion: Rekation des Programms
+Crossover: kombinieren von Testfällen
+Mutation: zufällige Bitänderungen
+
+
+Eigene Recherche:
+
+Robotik: 
+Optimierung von Bewegungsabläufen (z. B. Laufbewegung von 4-beinigen Robotern)
+
+Design & Architektur:
+
+Automatische Formoptimierung für Stabilität oder Ästhetik
+
+
+
+
+
+
